@@ -11,6 +11,7 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import Home from './src/Pages/Home/Home';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -28,10 +29,7 @@ function AppContent() {
 
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Home/>
     </View>
   );
 }
@@ -39,6 +37,7 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingHorizontal: 8
   },
 });
 
