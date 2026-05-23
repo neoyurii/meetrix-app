@@ -1,35 +1,31 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import Home from './src/Pages/Home/Home';
+import { ThemeProvider, useAppTheme } from './src/Ui/ThemeContext';
+import { PublicPagesNavigation } from './src/Pages/PublicPages/PublicPageNavigation/PublicPageNavigation';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const isDarkMode = useColorScheme() === 'light';
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <ThemeProvider>
+      <SafeAreaProvider>
+        <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+        <AppContent />
+      </SafeAreaProvider>
+    </ThemeProvider>
+
   );
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+  const {theme} = useAppTheme()
 
   return (
-    <View style={styles.container}>
-      <Home/>
+    <View style={[styles.container, { backgroundColor: theme.background}]}>
+      <PublicPagesNavigation/>
     </View>
   );
 }
@@ -37,7 +33,7 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingHorizontal: 8
+    paddingHorizontal: 8,
   },
 });
 

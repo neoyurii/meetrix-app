@@ -1,19 +1,20 @@
 import { StyleSheet, Text, View } from "react-native";
-import UserCard from "./Components/UserCard";
-import NotificationBtn from "./Components/NotificationBtn";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import AppointmentCard from "./Components/AppointmentCard";
+import { AppointmentCardUIStatus } from "./Components/AppointmentCard/AppointmentCardUIStatus";
+import PacientCard from "./Components/PacientCard/PacientCard";
+import NotificationBtnWithDot from "./Components/NotificationBtn/NotificantionBtnWithDot";
+import PacientCardOnLoading from "./Components/PacientCard/PacientCardOnLoading";
 
 export default function Home() {
     const insets = useSafeAreaInsets()
     return (
         <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
             <View style={styles.topBar}>
-                <UserCard />
-                <NotificationBtn />
+                <PacientCardOnLoading/>
+                <NotificationBtnWithDot />
             </View>
             <View style={styles.content}>
-                <AppointmentCard/>
+                <AppointmentCardUIStatus.empty/>
             </View>
         </View>
     )

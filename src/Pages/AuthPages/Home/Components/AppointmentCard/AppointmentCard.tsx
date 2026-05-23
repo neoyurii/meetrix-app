@@ -1,20 +1,23 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import PrimaryButton from "../../../../Ui/Buttons/PrimaryButton";
+import { lightTheme } from "../../../../Ui/Colors";
+import SecondaryButton from "../../../../Ui/Buttons/SecondaryButton";
+import { useAppTheme } from "../../../../Ui/ThemeContext";
+import { appointmentCardDefaultStyle } from "./AppointmentCardDefaultStyle";
+
 
 export default function AppointmentCard(){
+    const {theme} = useAppTheme()
     return(
-        <View style={styles.container}>
+        <View style={[appointmentCardDefaultStyle.default ,styles.container, {backgroundColor: theme.surface}]}>
             <View style={styles.appointmentInfoArea}>
                 <Text>Tratamento:</Text>
                 <Text>Dentista:</Text>
                 <Text>CRO/SC:</Text>
             </View>
             <View style={styles.appointmentButtonsArea}>
-                <TouchableOpacity>
-                    <Text>Desmarcar</Text>
-                </TouchableOpacity>
-                <TouchableOpacity>
-                    <Text>Confirmar</Text>
-                </TouchableOpacity>
+                <SecondaryButton label="Desmarcar" btnFunction={() => {}}/>
+                <PrimaryButton label="Confirmar" btnFunction={() => {}}/>
             </View>
         </View>
     )
@@ -22,13 +25,8 @@ export default function AppointmentCard(){
 
 const styles = StyleSheet.create({
     container:{
-        width: "100%",
-        height: 256,
-        padding:8,
-        borderRadius: 24,
         flexDirection: "column",
         justifyContent: "space-around",
-        backgroundColor: "#FF00F0"
     },
     appointmentInfoArea:{
         width: "100%",
